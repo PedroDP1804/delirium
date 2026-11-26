@@ -9,14 +9,13 @@ export default async function Home() {
   // }
 
   return (
-    <main>
-        <h1>Q q c ta fazendo aqui?</h1>
-        <h2>
-          A unica coisa q tem por enquanto é isso{" "}
-          <Link className="text-blue-600 underline" href="/minhas_fichas/feiticeiro">
-            aqui
-          </Link>
-        </h2>
+    <main className="h-[100vh] bg-[url(/pseudo-logo.png)] bg-fixed bg-cover flex flex-col items-center">
+
+        <h1 className="text-4xl mt-15">{">|>|>|> Em Construção <|<|<|< "}</h1>
+  
+        <h2>A unica coisa q tem por enquanto é isso aqui:</h2>
+
+        <Link className="text-blue-600 underline" href={"/rpg"}>RPG</Link>
     </main>
   );
 }

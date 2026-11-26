@@ -1,21 +1,21 @@
->Abas do Personagem:
-    -Descrição (na Principal agr)
->Ajeitar as descrições dos itens
+>F&M
+    >Abas do Personagem:
+        -Descrição (na Principal agr)
+    >Ajeitar as descrições dos itens
 
->Pequenos ajustes
-    -Corrigir caso de grau especial
-    -ajeitar formatação de 'bônus' negativos
->Coisas q variam com a especialização (ex dado de vida e PE)
->mostrar RDs, vulnerabilidades e imunidades
->Filtro por cor na aba Feitiços
->Botões pra aumentar/diminuir pv etc
->Atributos variáveis (ex. cd tecnica)
+    >Pequenos ajustes
+        -Corrigir caso de grau especial
+        -ajeitar formatação de 'bônus' negativos
+    >Coisas q variam com a especialização (ex dado de vida e PE)
+    >mostrar RDs, vulnerabilidades e imunidades
+    >Filtro por cor na aba Feitiços
+    >Botões pra aumentar/diminuir pv etc
+    >Atributos variáveis (ex. cd tecnica)
 
 
 
->caminho -> /rpg/f-m/fichas/angelo
->fazer as paginas do caminho
->componente de autenticação
 >componentizar tudo pra diferentes sistemas
+>fazer de vdd as paginas do caminho
+>componente de autenticação
 >tirar hardcoded e pôr BD
 >subir BD
