@@ -1,42 +1,13 @@
+"use client"
 import { CircleChevronLeft, CircleChevronRight } from "lucide-react"
 
 type AbasProps = {
+    lista_abas: {texto:string, indice:number}[],
     funcao: (aba:number)=>void,
     atual: number,
 }
 
-export function Abas({funcao, atual}:AbasProps) {
-
-    const abas = [
-        {
-            texto: "Principal",
-            indice: 0,
-        },
-        {
-            texto: "Técnica",
-            indice: 1,
-        },
-        {
-            texto: "Habilidades",
-            indice: 2,
-        },
-        {
-            texto: "Aptidões",
-            indice: 3,
-        },
-        {
-            texto: "Testes & Perícias",
-            indice: 4,
-        },
-        {
-            texto: "Inventário",
-            indice: 5,
-        },
-        // {
-        //     texto: "Descrição",
-        //     indice: 6,
-        // },
-    ]
+export function Abas({funcao, atual, lista_abas}:AbasProps) {
 
     return (
         <div className="bg-black p-px poligono2 mt-10 h-20">
@@ -49,7 +20,7 @@ export function Abas({funcao, atual}:AbasProps) {
                 </button>
                 
                 <h2 className="py-3 px-10 text-center w-55 cursor-pointer hover:bg-gray-200 rounded-md text-xl text-shadow-lg">
-                    {abas.find((aba)=>(aba.indice == atual))?.texto}
+                    {lista_abas.find((aba)=>(aba.indice == atual))?.texto}
                 </h2>
 
                 <button className="mx-2" onClick={()=>{funcao(atual < 5 ? atual+1 : 0)}}>
@@ -61,7 +32,7 @@ export function Abas({funcao, atual}:AbasProps) {
             {/* Tela Grande */}
             <nav className="w-full h-full bg-white poligono2 flex justify-around items-center text-nowrap px-3 max-[1450px]:hidden">
 
-                {abas.map((aba)=>(
+                {lista_abas.map((aba)=>(
                     <button
                         key={aba.indice}
                         className={`
