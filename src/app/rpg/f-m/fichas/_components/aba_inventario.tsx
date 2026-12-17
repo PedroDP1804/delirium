@@ -19,8 +19,10 @@ export function AbaInventário({personagem}:{personagem:Personagem}) {
                 return {custo_1:3, custo_2:2, custo_3:1, custo_4:0}
             case 1:
                 return {custo_1:3, custo_2:3, custo_3:2, custo_4:1}
-            case "Especial":
+            case 0:
                 return {custo_1:999, custo_2:4, custo_3:3, custo_4:2}
+            default:
+                return {custo_1:2, custo_2:0, custo_3:0, custo_4:0}
         }
     })()
 
