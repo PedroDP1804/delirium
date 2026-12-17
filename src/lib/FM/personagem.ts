@@ -1,9 +1,9 @@
 export type Personagem = {
-    nome:string,
+    nome: string,
     origem: string,
     especialização: string,
     nível: number,
-    grau: 4|3|2|1|"Especial",
+    grau: number,
     atributo_cd_especialização: ChaveAtributo,
     atributos: Atributos,
     stats: {
@@ -51,7 +51,18 @@ export type Personagem = {
         descrição: string,
         espaços: number,
         custo: number
-    }[]
+    }[],
+    descrição: {
+        aparência: string,
+        imagens: {
+            perfil: string|null,
+            adicionais: string[]
+        },
+        personalidade: string,
+        passado: string,
+        domínio_inato: string|null,
+        outros: string|null,
+    }
 }
 
 export type ChaveAtributo = "força" | "destreza" | "constituição" | "inteligência" | "sabedoria" | "presença"

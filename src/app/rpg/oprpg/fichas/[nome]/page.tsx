@@ -1,6 +1,5 @@
 "use client"
 import { useState } from "react";
-import { angelo } from "@/src/lib/FM/angelo";
 import { Abas } from "../../../_components/abas";
 import { useParams } from "next/navigation";
 
@@ -33,7 +32,7 @@ export default function Home() {
   const { nome:nome_personagem } = useParams();
 
   // TO-DO: puxar do BD
-  const personagem = (nome_personagem == "angelo" ? angelo : null)
+  const personagem = (nome_personagem == "aaaaa" ? null : null)
 
 
   return (

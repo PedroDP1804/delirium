@@ -1,13 +1,7 @@
 >F&M
-    >Abas do Personagem:
-        -Descrição (na Principal agr)
-    >Ângelo
+    >Kiaro
         -Pincelar:
-            -Redução de 1 PE max p/ shikigami
-            -Enorme -> Grande
             -Criar uns shikigamis ja (um com caracteristica de poder conjurar feitiço com ele, usando a ação dele e a minha)
-        -Ajeitar as descrições dos itens
-        -Preencher descrição
 
     >Pequenos ajustes
         -Corrigir caso de grau especial

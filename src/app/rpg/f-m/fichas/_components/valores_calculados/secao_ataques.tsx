@@ -27,8 +27,8 @@ export function SeçãoAtaques({personagem}:{personagem:Personagem}) {
 
     const ataques = [
         {nome: "Ataque Desarmado", teste:`1d20 + ${total_desarmado}`, dano:"1d4 Im", texto_informativo: informativo_desarmado},
-        {nome: "Ataque Amaldiçoado", teste:`1d20 + ${total_amaldiçoado}`, dano:"?", texto_informativo: informativo_amaldiçoado},
-        {nome: "Leque", teste:`1d20 + ${total_leque}`, dano:"1d6 + 2 Im/Ct", texto_informativo: informativo_leque},
+        {nome: "Ataque Amaldiçoado", teste:`1d20 + ${total_amaldiçoado}`, dano:"Variável", texto_informativo: informativo_amaldiçoado},
+        {nome: "Leque", teste:`1d20 + ${total_leque}`, dano:"1d6 + 2 Ct/Im", texto_informativo: informativo_leque},
     ]
 
     return(

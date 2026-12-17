@@ -1,7 +1,7 @@
 import { } from "@/src/lib/FM/funcoes_personagem"
 import { atributos_chave_nome, type Personagem } from "@/src/lib/FM/personagem"
 import { CardFeitico } from "./card_feitico"
-import { feiticos_futuros } from "@/src/lib/FM/angelo"
+import { feiticos_futuros } from "@/src/lib/FM/kiaro"
 import { InfoCDTécnica } from "./valores_calculados/info_cd_tecnica"
 
 export function AbaTécnica({personagem}:{personagem:Personagem}) {

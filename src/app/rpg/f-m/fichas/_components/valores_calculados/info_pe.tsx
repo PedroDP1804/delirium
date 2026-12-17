@@ -24,9 +24,9 @@ export function InfoPE({personagem}:InfoPEProps) {
     // gerar texto do informativo
     let texto_info =    `${nível} niveis, +6 por nível (Base Especialização)`
                         + `\n+ ${modificador_sabedoria} (mod. sabedoria)`
-    personagem.bônus.pe_max.forEach((bônus)=>{texto_info += `\n+${bônus.valor} (${bônus.fonte})`})
+    personagem.bônus.pe_max.forEach((bônus)=>{texto_info += `\n${bônus.valor < 0 ? "-" : "+"} ${Math.abs(bônus.valor)} (${bônus.fonte})`})
     texto_info += `\n= (${nível} x 6) + ${modificador_sabedoria}`
-    personagem.bônus.pe_max.forEach((bônus)=>{texto_info += ` + ${bônus.valor}`})
+    personagem.bônus.pe_max.forEach((bônus)=>{texto_info += ` ${bônus.valor < 0 ? "-" : "+"} ${Math.abs(bônus.valor)}`})
 
     // calcular pe max
     const pe_max = (nível )*6 + modificador_sabedoria + bônus_pe

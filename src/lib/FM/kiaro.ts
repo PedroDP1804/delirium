@@ -50,20 +50,20 @@ const feiticos_angelo:Feitiço[] = [
         },
         descrição: {
             mecânica:   "\t\t\tVocê pinta em pleno ar qualquer coisa que imaginar, trazendo-a à realidade."
-                        + "\n\t\t\t\t• No geral, as propriedades da coisa pintada se mantêm, como peso, textura, aparência, etc."
-                        + "\n\t\t\t\t• Você pode pintar uma única coisa de até tamanho Enorme (de OPRPG pq F&M n tem tamanho)."
+                        + "\n\t\t\t\t• No geral, as propriedades da coisa pintada se mantêm, como aparência, peso, textura, etc."
+                        + "\n\t\t\t\t• Você pode pintar uma única coisa de até tamanho Grande (de OPRPG pq F&M n tem tamanho. ex: cavalo)."
                         + "\n\t\t\t\t• Você só pode pintar em espaços desocupados."
                         + "\n\t\t\t\t• A Pintura dura até o fim da cena."
-                        + "\n\t\t\t\t• Qualquer dano proveniente de uma Pintura está limitado a 4d8, o tipo pode variar."
+                        + "\n\t\t\t\t• Qualquer dano proveniente de uma Pintura está limitado a 3d8, o tipo pode variar."
                         + "\n\t\t\t\t• Se a Pintura for equivalente a algum item, ele dever de até Custo 2."
-                        + "\n\t\t\t\t• Se a Pintura for equivalente a um Shikigami, ele deve ser de até Terceiro Grau."
-                        + "\n\t\t\t\t• A Pintura ainda é feita de tinta, então Pinturas que forem estruturas, shikigamis ou objetos têm 15 PV (ou as partes delas, se forem muito grandes)."
+                        + "\n\t\t\t\t• A Pintura pode ser equivalente a um Shikigami, sendo ele de até Terceiro Grau e com 1 Ação/Característica a menos, independente do grau. Você ainda pode adicionar ações/características como em invocações comuns, gastando os PE apropriados ao invocar. Por causa desse uso, o usuário tem seu PE máximo reduzido em 1."
+                        + "\n\t\t\t\t• A Pintura ainda é feita de tinta, então Pinturas que forem estruturas, shikigamis ou objetos têm 15 PV."
                         + "\n\n\t\t\tEste Feitiço pode ser conjurado como Ação Bônus ou Reação, mas nesses casos a capacidade dele diminui em uma e duas categorias, respectivamente. Isto é:"
-                        + "\n\t\t\t\t• Enorme > Grande > Médio"
+                        + "\n\t\t\t\t• Grande > Médio > Pequeno"
                         + "\n\t\t\t\t• Cena > Três Rodadas > Uma Rodada"
-                        + "\n\t\t\t\t• 4d8 > 2d8 > Não pode causar dano"
+                        + "\n\t\t\t\t• 3d8 > 1d8 > Não pode causar dano"
                         + "\n\t\t\t\t• Custo 2 > Custo 1 > Custo 0"
-                        + "\n\t\t\t\t• Terceiro Grau > Quarto Grau > Quarto Grau com -1 Ações/Características"
+                        + "\n\t\t\t\t• Terceiro Grau > Quarto Grau > Nenhum"
                         + "\n\t\t\t\t• 15 PV > 10 PV > 5 PV"
                         + "\n\t\t\tConjurar com ações menores diminui o tempo disponível para pintar, limitando a Pintura a imagens mais simples. Por exemplo, seria inviável pintar fielmente uma pessoa com uma Reação, mas talvez seria viável pintar um boneco de palito."
                         ,
@@ -71,9 +71,7 @@ const feiticos_angelo:Feitiço[] = [
         },
         observações: [
             "O balanceamento foi meio no instinto.",
-            "O dano 4d8 e os PV 15 coloquei assim pq mais acho q seria mt OP.",
             "Pros itens e shikigamis, eu considerei um nível acima na tabela do livro, pq tem 2 requisitos médios e a vida e dano são limitados independente do nível",
-            "O tamanho e duração foi só no instinto tbm",
             "O Feitiço parece bem forte, mas tem dois requisitos médios e ainda é um Feitiço Branco, ent dá um desconto",
             "Marca Registrada reduz o custo em 1 PE"
         ]
@@ -154,8 +152,8 @@ const feiticos_angelo:Feitiço[] = [
 ]
 
 //Hardcoded por enquanto (TO-DO)
-export const angelo:Personagem = {
-    nome: "Ângelo Algumacoisa",
+export const kiaro:Personagem = {
+    nome: "Kiaro De Angelis",
     origem: "Inato",
     especialização: "Especialista em Técnica",
     nível: 2,
@@ -172,14 +170,14 @@ export const angelo:Personagem = {
     stats: {
         pv_atual: 15,
         pv_temp: 0,
-        pe_atual: 15,
+        pe_atual: 14,
         pe_temp: 0,
         integridade_atual: 15,
         rds: []
     },
     bônus: {
         pv_max: [],
-        pe_max: [],
+        pe_max: [{fonte:"Pincelar: Shikigami", valor:-1}],
         defesa: [],
         deslocamento: [],
         atenção: [],
@@ -202,7 +200,7 @@ export const angelo:Personagem = {
         descrição: "\t\t\tA técnica permite conjurar fenômenos, manifestar características e aplicar efeitos associados diretamente a cores específicas, seja por aspectos do universo ou pela concepção humana."
                     + "\n\t\t\tComo parte da técnica, você recebe também os seguintes itens:"
                     + "\n\t\t\t\t• Um tablete com vários círculos coloridos, feitos de acrílico, similar a uma paleta de cores. Ocupa 1 espaço."
-                    + "\n\t\t\t\t• Um Pincel Amaldiçoado, imbuído com sua Técnica, usado para conjurar alguns Feitiços. Ocupa 1 espaço"
+                    + "\n\t\t\t\t• Um pincel imbuído com sua Técnica, usado para conjurar alguns Feitiços. Ocupa 1 espaço"
                     ,
         atributo: "sabedoria",
         feitiços: feiticos_angelo,
@@ -346,38 +344,38 @@ export const angelo:Personagem = {
     ],
     inventário: [
         {
-            nome: "Pincel Amaldiçoado",
-            descrição: "Um pincel [inserir descrição foda], imbuído com a técnica Aquarela, usado para conjurar alguns Feitiços.",
+            nome: "Pincel Iridescente",
+            descrição: "Um pincel feito de madeira de cedro-rosa com peças de alumínio e cerdas de nylon. Ele é infundido com energia amaldiçoada da técnica Aquarela, usado para conjurar alguns de seus Feitiços.",
             espaços: 1,
             custo: 0,
         },
         {
             nome: "Tablete de Cores",
-            descrição: "Um tablete retangular com vários círculos coloridos, feitos de acrílico, similar a uma paleta de cores.",
+            descrição: "Um tablete de madeira retangular com vários círculos coloridos, feitos de acrílico, similar a uma paleta de cores. Contém todas as cores usadas em Aquarela.",
             espaços: 1,
             custo: 0,
         },
         {
             nome: "Leque",
-            descrição: "Leque",
+            descrição: "- 1d6 Ct/Im\n- Crítico 18\n- Fineza, enérgica, leve, especial\n\t\tVocê pode alternar entre usar o leque fechado, que causa dano de impacto, ou o leque aberto, que causa dano cortante. Alternar dentro de combate é uma ação livre. Enquanto fechado, conta como parte do grupo bastão; enquanto aberto, conta como parte do grupo faca. O leque também concede +2 em testes de Enganação para Fintar.",
             espaços: 1,
             custo: 1,
         },
         {
             nome: "Uniforme Comum",
-            descrição: "Uniforme comum.",
+            descrição: "Uniforme comum de aluno da escola Jujutsu. Define a Defesa como o valor padrão do sistema.",
             espaços: 1,
             custo: 0,
         },
         {
-            nome: "Kit de Ferramentas de []",
-            descrição: "Kit de Ferramentas de [].",
+            nome: "Kit de Ferramentas de Canalizador",
+            descrição: "O kit de ferramentas de canalizador é um conjunto de peculiares amuletos, pérolas e outros itens espirituais, que permitem canalizar energia amaldiçoada e alguns espíritos amaldiçoados menores em itens. Possuir treinamento em ferramentas de canalizador permite criar itens especiais do tipo Espiritual; não há um limite de quantos itens espirituais podem ser criado",
             espaços: 1,
             custo: 0,
         },
         {
-            nome: "Kit de Ferramentas de []",
-            descrição: "Kit de Ferramentas de [].",
+            nome: "Kit de Ferramentas de Entalhador",
+            descrição: "O kit de ferramentas de entalhador junta instrumentos e utensílios utilizados na arte de se entalhar e encravar, a qual quando unida a energia amaldiçoada permite criar amuletos e talismãs. Possuir treinamento em ferramentas de entalhador permite criar itens especiais do tipo Talismã; não há um limite de quantos talismãs podem ser criados.",
             espaços: 1,
             custo: 0,
         },
@@ -387,7 +385,27 @@ export const angelo:Personagem = {
             espaços: 1,
             custo: 1,
         },
-    ]
+    ],
+    descrição: {
+        aparência: "\t\t\tÉ branco, com pele de tom quente. Tem olhos rosa e cabelos prateados, que mudam de cor conforme a cor infundida. Usa uma camiseta inteira preenchida por uma estampa de galáxia, com uma camisa branca de manga curta por cima, desabotoada. Usa uma espécie de xale/manto curto verde por cima dos ombros, mais comprido do lado esquerdo. Seus antebraços são cobertos por faixas brancas, como gaze, com diversas manchas coloridas de tinta. Usa uma calça jogger preta com detalhes fluidos coloridos e tênis de skatista preto e branco.\n(Imagem meramente ilustrativa, temporária)",
+        imagens: {
+            perfil: "/nada.png",
+            adicionais: ["/nada.png", "/nada.png"]
+        },
+        personalidade: "\t\t\tteste 1",
+        passado: "\t\t\tKiaro nasceu em Caicó, no Rio Grande do Norte, sua mãe, Lúcia, era cozinheira e garçonete em um pequeno restaurante. Ela o teve com um turista italiano, Carlo, pelo qual se apaixonou. O \"relacionamento\" durou pouco, ele estava só para as férias, e antes mesmo que Kiaro nascesse, ele foi embora de volta para a Itália. Lúcia ficou desolada, e acabou mergulhando no uso de álcool e depois drogas."
+                        + "\n\t\t\tPor isso, Kiaro não teve uma boa infância, sua mãe não só não tinha muitas condições financeiras, como vivia cada vez mais entorpecida. A única coisa que trazia um pouco de cor, literalmente, à sua vida nessa época eram alguns livros de colorir, que ele vez ou outra ganhava de presente do dono de uma banca perto de sua casa. Eram a coisa que o garoto mais adorava, passava todo o tempo que podia os colorindo, e quando terminava, voltava ao começo e coloria de novo, por cima, experimentando novas combinações de cores."
+                        + "\n\t\t\tQuando ele tinha 7 anos, Lúcia perdeu a guarda do filho. Foi julgada incapaz de cuidar dele, com seu vício em álcool e drogas e por estar desempregada há algum tempo. Kiaro passou alguns meses num orfanato, mas logo foi adotado por uma família em Salvador. Sua vida na nova família foi muito boa, comparada à que vivia antes. Passou a estudar em uma escola particular e foi matriculado em uma escola de artes, onde desenvolveu ainda mais sua paixão por desenho e pintura. Foi também quando ele descobriu uma nova paixão, começou a passar horas nas bibliotecas da escola e da cidade explorando livros de geografia, história e arquitetura, admirando a beleza das mais variadas partes do mundo, tanto naturais quanto feitas pela humanidade."
+                        + "\n\t\t\tNessa mesma época, porém, o Jujutsu se tornou mundial e conhecido. E Lúcia não havia aceitado a adoção tranquilamente, ela ficou enfurecida. Haviam \"roubado\" o filho dela. Ela passou anos nutrindo rancor da família adotiva de Kiaro, praguejando e lhes desejando o mal. Eventualmente, facilitado pela desnutrição e situação de rua, Lúcia sucumbiu a uma overdose, e acabou dando origem a uma maldição, um Espírito Amaldiçoado Vingativo. Foi aí que a vida feliz de Kiaro, nos últimos anos, chegou ao fim."
+                        + "\n\t\t\tO espírito vingativo apareceu em sua casa à noite, enquanto estavam tendo um jantar em família, e assassinou seus pais adotivos. O espírito não atacou Kiaro, ele era seu filho afinal, e continuou no local, tentando interagir com o garoto. Balbuciava coisas como \"Meu filho... eu voltei pra você... vem comigo\", um evento realmente traumatizante. Apesar de não ter sido atacado, a experiência traumática e a exposição à maldição fizeram com que ele despertasse sua Técnica Amaldiçoada. Após algum tempo, com o menino em choque, Feiticeiros Jujutsu chegaram ao local e exorcizaram a maldição. Como Kiaro não tinha para quem ou onde voltar e tinha acabado de despertar uma técnica, foi recrutado pra Escola Jujutsu de Salvador. Mas não antes de receber tratamento psicológico adequado."
+                        ,
+        domínio_inato: "\t\t\tUm chão plano, levemente maleável e perfeitamente branco, se estendendo sem limites, como uma tela em branco infinita. O céu, visível em todas as direções além do chão, é como um fluxo psicodélico de todas as cores, belo e caótico, se misturando e separando constantemente, formando padrões e imagens incompreensíveis. As cores não parecem tinta nem luz, e sim uma mistura impossível das duas, um fluido com forma mas sem volume, como uma nebulosa em rápida expansão, mas que nunca cresce. Um delírio abstrato repleto de possibilidades.",
+        outros:
+            "Detalhes/Curiosidades:"
+            + "\n\t\t\t- Kiaro não tem uma cor favorita, mas dá uma atenção especial ao Rosa por uma cor não natural e por ser raro ver homens usando essa cor"
+            + "\n\t\t\t- A mãe de Kiaro deu a ele esse nome porque sempre ouvia o pai dele dizendo, no meio das frases, a palavra \"chiaro\", que significa \"claro\" em italiano. Ela não sabia o significado nem a escrita, mas achava que soava bonito, então escolheu como nome do filho, depois que o pai já havia ido embora."
+        ,
+    }
 }
 
 

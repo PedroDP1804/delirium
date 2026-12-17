@@ -1,7 +1,7 @@
 "use client"
 import { AbaPrincipal } from "../_components/aba_principal";
 import { useState } from "react";
-import { angelo } from "@/src/lib/FM/angelo";
+import { kiaro } from "@/src/lib/FM/kiaro";
 import { AbaTécnica } from "../_components/aba_tecnica";
 import { AbaHabilidades } from "../_components/aba_habilidades";
 import { AbaAptidões } from "../_components/aba_aptidoes";
@@ -43,7 +43,7 @@ export default function Home() {
   const { nome:nome_personagem } = useParams();
 
   // TO-DO: puxar do BD
-  const personagem = (nome_personagem == "angelo" ? angelo : null)
+  const personagem = (nome_personagem == "kiaro" ? kiaro : null)
 
 
   return (
