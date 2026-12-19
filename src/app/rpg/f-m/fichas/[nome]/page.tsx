@@ -43,8 +43,7 @@ export default function Home() {
   const [aba, setAba] = useState<number>(0)
   const { nome:chave_personagem } = useParams();
 
-  const {data, isLoading, error} = api.personagemFM.get.useQuery({chave: chave_personagem as string})
-  const personagem = data as PersonagemFMCompleto
+  const {data:personagem, isLoading, error} = api.personagemFM.get.useQuery({chave: chave_personagem as string})
   // const personagem = (nome_personagem == "kiaro" ? kiaro : null)
 
 
@@ -60,7 +59,7 @@ export default function Home() {
       {(()=>{
         if (personagem === null)
           return <h1 className="text-xl bg-gray-200 text-gray-700 rounded-lg py-2 px-5">Personagem não encontrado</h1>
-        else if (isLoading)
+        else if (isLoading || personagem === undefined)
           return <h1 className="text-xl bg-gray-200 text-gray-700 rounded-lg py-2 px-5">Carregando...</h1>
         else if (error)
           return <><h1 className="text-xl bg-gray-200 text-gray-700 rounded-lg py-2 px-5">Erro:</h1><h2>{error.message}</h2></>
