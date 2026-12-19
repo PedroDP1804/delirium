@@ -4,12 +4,12 @@
             -Criar uns shikigamis ja (um com caracteristica de poder conjurar feitiço com ele, usando a ação dele e a minha)
 
     >Pequenos ajustes
-        -Corrigir caso de grau especial
         -ajeitar formatação de 'bônus' negativos
-    >Coisas q variam com a especialização (ex dado de vida e PE)
-    >mostrar RDs, vulnerabilidades e imunidades
-    >Filtro por cor na aba Feitiços
+
     >Botões pra aumentar/diminuir pv etc
+    >mostrar RDs, vulnerabilidades e imunidades
+    >Coisas q variam com a especialização (ex dado de vida e PE)
+    >Filtro por cor na aba Feitiços
     >Atributos variáveis (ex. cd tecnica)
 
 
@@ -17,5 +17,3 @@
 >componentizar tudo pra diferentes sistemas
 >fazer de vdd as paginas do caminho
 >componente de autenticação
->tirar hardcoded e pôr BD
->subir BD

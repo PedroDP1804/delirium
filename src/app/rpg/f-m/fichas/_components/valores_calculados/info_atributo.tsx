@@ -1,12 +1,12 @@
-import { type Bônus } from "@/src/lib/FM/personagem";
 import { Informativo } from "../informativo";
 import { ScanSearch } from "lucide-react";
 import { modificador_atributo } from "@/src/lib/FM/funcoes_personagem";
+import type { Bonus } from "@prisma/client";
 
 type InfoAtributoProps = {
     nome:string,
     base_atributo: number,
-    lista_bônus_atributo: Bônus[]
+    lista_bônus_atributo: Bonus[]
 }
 
 export function InfoAtributo({nome, base_atributo, lista_bônus_atributo}:InfoAtributoProps) {

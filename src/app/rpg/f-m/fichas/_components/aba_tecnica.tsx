@@ -1,12 +1,11 @@
-import { } from "@/src/lib/FM/funcoes_personagem"
-import { atributos_chave_nome, type Personagem } from "@/src/lib/FM/personagem"
+import { nome_atributo } from "@/src/lib/FM/funcoes_personagem"
 import { CardFeitico } from "./card_feitico"
-import { feiticos_futuros } from "@/src/lib/FM/kiaro"
 import { InfoCDTécnica } from "./valores_calculados/info_cd_tecnica"
+import type { PersonagemFMCompleto } from "@/src/server/api/routers/personagemFM"
 
-export function AbaTécnica({personagem}:{personagem:Personagem}) {
+export function AbaTécnica({personagem}:{personagem:PersonagemFMCompleto}) {
 
-    if (personagem.técnica == null)
+    if (personagem.tecnica_nome == null || personagem.tecnica_atributo == null)
         return (
             <div className="poligono1 h-max w-full bg-black p-0.5 max-w-300 overflow-hidden relative">
                 <div className="bg-white poligono1 h-full">
@@ -36,7 +35,7 @@ export function AbaTécnica({personagem}:{personagem:Personagem}) {
                     </h1>
 
                     <p className="font-jujutsu whitespace-pre-wrap">
-                        {personagem.técnica?.descrição}
+                        {personagem.tecnica_descricao}
                     </p>
 
                 </div>
@@ -48,7 +47,7 @@ export function AbaTécnica({personagem}:{personagem:Personagem}) {
                         <div>
                             <InfoCDTécnica personagem={personagem}/>
 
-                            <h2><b>Atributo CD: </b> {atributos_chave_nome[personagem.técnica?.atributo]}</h2>
+                            <h2><b>Atributo CD: </b> {nome_atributo(personagem.tecnica_atributo)}</h2>
                         </div>
 
                     </div>
@@ -78,7 +77,7 @@ export function AbaTécnica({personagem}:{personagem:Personagem}) {
             </div>
 
              <ul className="h-full flex flex-col items-center w-[90vw] max-w-300 gap-10 mt-10">
-                {personagem.técnica.feitiços.map((h, i)=>(
+                {personagem.tecnica_feiticos.filter((f)=>(f.futuro === false)).map((h, i)=>(
                     <CardFeitico
                         key={i}
                         hab={h}
@@ -104,7 +103,7 @@ export function AbaTécnica({personagem}:{personagem:Personagem}) {
             </div>
 
              <ul className="h-full flex flex-col items-center w-[90vw] max-w-300 gap-10 mt-10">
-                {feiticos_futuros.map((h, i)=>(
+                {personagem.tecnica_feiticos.filter((f)=>(f.futuro === true)).map((h, i)=>(
                     <CardFeitico
                         key={i}
                         hab={h}

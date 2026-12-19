@@ -1,10 +1,10 @@
-import { perícias_atributos, resistencia_atributos, type Personagem } from "@/src/lib/FM/personagem";
-import { InfoPericia } from "./valores_calculados/info_pericia";
-import { InfoTesteResistencia } from "./valores_calculados/info_teste_resistencia";
+import type { PersonagemFMCompleto } from "@/src/server/api/routers/personagemFM";
 import { SeçãoAtaques } from "./valores_calculados/secao_ataques";
+import { perícias_nomes, TRs_nomes } from "@/src/lib/FM/funcoes_personagem";
+import { InfoTeste } from "./valores_calculados/info_teste";
 
 
-export function AbaTestesEPerícias({personagem}:{personagem:Personagem}) {
+export function AbaTestesEPerícias({personagem}:{personagem:PersonagemFMCompleto}) {
 
     return (
         <section className="flex flex-col items-center">
@@ -30,15 +30,15 @@ export function AbaTestesEPerícias({personagem}:{personagem:Personagem}) {
 
                         {/* Perícias 1 a 10 */}
                         <ul className="flex flex-col gap-0">
-                            {Object.keys(perícias_atributos).slice(0, 10).map((pericia, index)=>(
-                                <InfoPericia key={index} nome={pericia} personagem={personagem}/>
+                            {Object.keys(perícias_nomes).slice(0, 10).map((pericia, index)=>(
+                                <InfoTeste key={index} chave={pericia} personagem={personagem}/>
                             ))}
                         </ul>
 
                         {/* Perícias 11 a 20 */}
                         <ul className="flex flex-col gap-0">
-                            {Object.keys(perícias_atributos).slice(10, undefined).map((pericia, index)=>(
-                                <InfoPericia key={index} nome={pericia} personagem={personagem}/>
+                            {Object.keys(perícias_nomes).slice(10, 20).map((pericia, index)=>(
+                                <InfoTeste key={index} chave={pericia} personagem={personagem}/>
                             ))}
                         </ul>
 
@@ -58,8 +58,8 @@ export function AbaTestesEPerícias({personagem}:{personagem:Personagem}) {
 
                         {/* Testes de Resistência 1 a 10 */}
                         <ul className="flex flex-col gap-0">
-                            {Object.keys(resistencia_atributos).map((teste_resistencia, index)=>(
-                                <InfoTesteResistencia key={index} nome={teste_resistencia} personagem={personagem}/>
+                            {Object.keys(TRs_nomes).map((teste_resistencia, index)=>(
+                                <InfoTeste key={index} chave={teste_resistencia} personagem={personagem}/>
                             ))}
                         </ul>
 

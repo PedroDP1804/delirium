@@ -1,11 +1,12 @@
-import type { Personagem } from "@/src/lib/FM/personagem";
+import type { PersonagemFMCompleto } from "@/src/server/api/routers/personagemFM";
 import { CardHabilidade } from "./card_habilidade";
+import { calcular_nivel_por_xp } from "@/src/lib/FM/funcoes_personagem";
 
-export function AbaHabilidades({personagem}:{personagem:Personagem}) {
+export function AbaHabilidades({personagem}:{personagem:PersonagemFMCompleto}) {
 
     // lista de niveis de 1 ao nível do personagem
     // const niveis = Array.from(Array(personagem.nível).keys()).map((n)=>(n+1))
-    const niveis = Array(personagem.nível).fill(0)
+    const niveis = Array(calcular_nivel_por_xp(personagem.xp)).fill(0)
 
     return (
         <section className="flex flex-col items-center">
@@ -47,7 +48,7 @@ export function AbaHabilidades({personagem}:{personagem:Personagem}) {
                         <ul className="h-full flex flex-col items-center w-full gap-10 mt-10">
                             {
                                 personagem.habilidades
-                                .filter((hab)=>(hab.obtida_no_nível == num+1))
+                                .filter((hab)=>(hab.obtida_no_nivel == num+1))
                                 .map((habilidade, index)=>(
                                     <CardHabilidade key={index} habilidade={habilidade}/>
                                 ))

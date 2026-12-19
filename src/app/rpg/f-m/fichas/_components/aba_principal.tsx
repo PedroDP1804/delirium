@@ -1,5 +1,5 @@
-import { bônus_treinamento } from "@/src/lib/FM/funcoes_personagem"
-import { atributos_chave_nome, type Atributos, type Personagem } from "@/src/lib/FM/personagem"
+import { bônus_treinamento, calcular_nivel_por_xp, nome_atributo } from "@/src/lib/FM/funcoes_personagem"
+// import { atributos_chave_nome, type Atributos } from "@/src/lib/FM/personagem"
 import { InfoAtributo } from "./valores_calculados/info_atributo"
 import { InfoPV } from "./valores_calculados/info_pv"
 import { InfoPE } from "./valores_calculados/info_pe"
@@ -10,8 +10,12 @@ import { InfoAtenção } from "./valores_calculados/info_atencao"
 import { InfoIniciativa } from "./valores_calculados/info_iniciativa"
 import { CardDescrição } from "./descrição"
 import Image from "next/image"
+import { Atributo } from "@prisma/client"
+import type { PersonagemFMCompleto } from "@/src/server/api/routers/personagemFM"
 
-export function AbaPrincipal({personagem}:{personagem:Personagem}) {
+export function AbaPrincipal({personagem}:{personagem:PersonagemFMCompleto}) {
+
+    const nivel = calcular_nivel_por_xp(personagem.xp)
 
     return (
         <section className="flex flex-col items-center gap-20">
@@ -20,8 +24,8 @@ export function AbaPrincipal({personagem}:{personagem:Personagem}) {
 
                 {/* Nome do Personagem */}
                 <div className="min-h-24 border-b border-gray-500 pt-8 flex items-center p-2">
-                    {personagem.descrição.imagens.perfil &&
-                        <Image src={personagem.descrição.imagens.perfil} alt="imagem personagem" width={100} height={100}/>
+                    {personagem.imagem_perfil &&
+                        <Image src={personagem.imagem_perfil} alt="imagem personagem" width={100} height={100}/>
                     }
                     <h1 className="pl-5 pr-3 pb-3 font-jujutsu-titulo text-4xl">
                         {personagem.nome}
@@ -37,7 +41,7 @@ export function AbaPrincipal({personagem}:{personagem:Personagem}) {
 
                     <div className="text-lg">
                         <h2><b>Origem: </b>{personagem.origem}</h2>
-                        <h2><b>Especialização: </b>{personagem.especialização}</h2>
+                        <h2><b>Especialização: </b>{personagem.especializacao}</h2>
                         <h2 className="font-bold">Técnica:{' '}
                             <span className="text-[#ff0000]">A</span>
                             <span className="text-[#ff7300]">q</span>
@@ -51,9 +55,9 @@ export function AbaPrincipal({personagem}:{personagem:Personagem}) {
                     </div>
 
                     <div className="text-lg min-[800px]:text-right">
-                        <h2><b>Nível: </b>{personagem.nível}</h2>
-                        <h2><b>Bônus de Treinamento: </b>+{bônus_treinamento(personagem.nível)}</h2>
-                        <h2><b>Grau: </b>{personagem.grau}º</h2>
+                        <h2><b>Nível: </b>{nivel} ({personagem.xp} XP)</h2>
+                        <h2><b>Bônus de Treinamento: </b>+{bônus_treinamento(nivel)}</h2>
+                        <h2><b>Grau: </b>{personagem.grau == 0 ? "Especial" : `${personagem.grau}º`}</h2>
                     </div>
 
                 </div>
@@ -73,24 +77,24 @@ export function AbaPrincipal({personagem}:{personagem:Personagem}) {
                         
                         {/* Físicos */}
                         <div className="flex flex-col min-[800px]:items-end">
-                            {Object.keys(atributos_chave_nome).slice(0, 3).map((atributo, index)=>(
+                            {Object.keys(Atributo).slice(0, 3).map((atributo, index)=>(
                                 <InfoAtributo
                                     key={index}
-                                    nome={atributos_chave_nome[atributo as keyof Atributos]}
-                                    base_atributo={personagem.atributos[atributo as keyof Atributos]}
-                                    lista_bônus_atributo={personagem.bônus.atributos[atributo as keyof Atributos]}
+                                    nome={nome_atributo(atributo as Atributo)}
+                                    base_atributo={personagem[atributo as Atributo]}
+                                    lista_bônus_atributo={personagem.lista_bonus.filter((bonus)=>(bonus.tipo == atributo))}
                                 />
                             ))}
                         </div>
 
                         {/* Mentais */}
                         <div className="flex flex-col min-[800px]:items-end">
-                            {Object.keys(atributos_chave_nome).slice(3, 6).map((atributo, index)=>(
+                            {Object.keys(Atributo).slice(3, 6).map((atributo, index)=>(
                                 <InfoAtributo
                                     key={index}
-                                    nome={atributos_chave_nome[atributo as keyof Atributos]}
-                                    base_atributo={personagem.atributos[atributo as keyof Atributos]}
-                                    lista_bônus_atributo={personagem.bônus.atributos[atributo as keyof Atributos]}
+                                    nome={nome_atributo(atributo as Atributo)}
+                                    base_atributo={personagem[atributo as Atributo]}
+                                    lista_bônus_atributo={personagem.lista_bonus.filter((bonus)=>(bonus.tipo == atributo))}
                                 />
                             ))}
                         </div>

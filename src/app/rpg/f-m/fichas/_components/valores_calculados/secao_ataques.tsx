@@ -1,26 +1,27 @@
 import { ScanSearch } from "lucide-react"
 import { Informativo } from "../informativo"
-import type { Personagem } from "@/src/lib/FM/personagem"
-import { bônus_treinamento, modificador_atributo } from "@/src/lib/FM/funcoes_personagem"
+import { bônus_treinamento, calcular_nivel_por_xp, modificador_atributo } from "@/src/lib/FM/funcoes_personagem"
+import type { PersonagemFMCompleto } from "@/src/server/api/routers/personagemFM"
 
 
-export function SeçãoAtaques({personagem}:{personagem:Personagem}) {
+export function SeçãoAtaques({personagem}:{personagem:PersonagemFMCompleto}) {
 
-    const metade_nível = Math.trunc(personagem.nível/2)
-    const bônus_de_treinamento = bônus_treinamento(personagem.nível)
+    const nível = calcular_nivel_por_xp(personagem.xp)
+    const metade_nível = Math.trunc(nível/2)
+    const bônus_de_treinamento = bônus_treinamento(nível)
 
     // Ataque desarmado
-    const modificador_força = modificador_atributo(personagem.atributos.força, personagem.bônus.atributos.força)
+    const modificador_força = modificador_atributo(personagem.forca, personagem.lista_bonus.filter((bonus)=>(bonus.tipo == "forca")))
     const total_desarmado = modificador_força + metade_nível + bônus_de_treinamento
     const informativo_desarmado = `1d20\n+ ${modificador_força} (mod. força)\n+ ${metade_nível} (metade do nível)\n+ ${bônus_de_treinamento} (bônus de treinamento)\n= 1d20 + ${total_desarmado}`
     
     // Ataque amaldiçoado
-    const modificador_sabedoria = modificador_atributo(personagem.atributos.sabedoria, personagem.bônus.atributos.sabedoria)
+    const modificador_sabedoria = modificador_atributo(personagem.sabedoria, personagem.lista_bonus.filter((bonus)=>(bonus.tipo == "sabedoria")))
     const total_amaldiçoado = modificador_sabedoria + metade_nível + bônus_de_treinamento
     const informativo_amaldiçoado = `1d20\n+ ${modificador_sabedoria} (mod. sabedoria)\n+ ${metade_nível} (metade do nível)\n+ ${bônus_de_treinamento} (bônus de treinamento)\n= 1d20 + ${total_desarmado}`
 
     // Leque
-    const modificador_destreza = modificador_atributo(personagem.atributos.destreza, personagem.bônus.atributos.destreza)
+    const modificador_destreza = modificador_atributo(personagem.destreza, personagem.lista_bonus.filter((bonus)=>(bonus.tipo == "destreza")))
     const total_leque = modificador_destreza + metade_nível + bônus_de_treinamento
     const informativo_leque = `1d20\n+ ${modificador_destreza} (mod. destreza)\n+ ${metade_nível} (metade do nível)\n+ ${bônus_de_treinamento} (bônus de treinamento)\n= 1d20 + ${total_desarmado}`
     

@@ -1,20 +1,22 @@
-import { type Personagem } from "@/src/lib/FM/personagem";
+import type { PersonagemFMCompleto } from "@/src/server/api/routers/personagemFM";
 import { Informativo } from "../informativo";
 import { ScanSearch } from "lucide-react";
 
 type InfoDeslocamentoProps = {
-    personagem: Personagem
+    personagem: PersonagemFMCompleto
 }
 
 export function InfoDeslocamento({personagem}:InfoDeslocamentoProps) {
 
+    const lista_bônus_deslocamento = personagem.lista_bonus.filter((bonus)=>(bonus.tipo == "deslocamento"))
+
     // calcular bônus deslocamento total
     let bônus_deslocamento = 0
-    personagem.bônus.deslocamento.forEach((bônus)=>{bônus_deslocamento += bônus.valor})
+    lista_bônus_deslocamento.forEach((bônus)=>{bônus_deslocamento += bônus.valor})
 
     // gerar texto do informativo
     let texto_info = "9m"
-    personagem.bônus.deslocamento.forEach((bônus)=>{texto_info += `\n+ ${bônus.valor} (${bônus.fonte})`})
+    lista_bônus_deslocamento.forEach((bônus)=>{texto_info += `\n+ ${bônus.valor} (${bônus.fonte})`})
 
     // calcular deslocamento
     const deslocamento = 9 + bônus_deslocamento

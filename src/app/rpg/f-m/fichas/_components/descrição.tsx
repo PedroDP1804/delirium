@@ -1,8 +1,8 @@
-import type { Personagem } from "@/src/lib/FM/personagem";
+import type { PersonagemFMCompleto } from "@/src/server/api/routers/personagemFM";
 import Image from "next/image";
 
 
-export function CardDescrição({personagem}:{personagem:Personagem}) {
+export function CardDescrição({personagem}:{personagem:PersonagemFMCompleto}) {
 
     return (
         <div className="poligono1 h-max bg-black p-0.5 w-[90vw] max-w-300 max-[800px]:max-w-[500px] overflow-hidden relative">
@@ -24,12 +24,12 @@ export function CardDescrição({personagem}:{personagem:Personagem}) {
 
                 {/* Texto */}
                 <p className="font-jujutsu whitespace-pre-wrap">
-                    {personagem.descrição.aparência}
+                    {personagem.aparencia}
                 </p>
 
                 {/* Imagens */}
                 <div className="flex justify-around mt-5">
-                    {personagem.descrição.imagens.adicionais.map((imagem, index)=>(
+                    {personagem.imagens_extra.map((imagem, index)=>(
                         <Image key={index} src={imagem} alt={`imagem ${index+1} personagem`} width={150} height={150}/>
                     ))}
                 </div>
@@ -46,7 +46,7 @@ export function CardDescrição({personagem}:{personagem:Personagem}) {
 
                 {/* Texto */}
                 <p className="font-jujutsu whitespace-pre-wrap">
-                    {personagem.descrição.personalidade}
+                    {personagem.personalidade}
                 </p>
 
             </div>
@@ -61,7 +61,7 @@ export function CardDescrição({personagem}:{personagem:Personagem}) {
 
                 {/* Texto */}
                 <p className="font-jujutsu whitespace-pre-wrap">
-                    {personagem.descrição.passado}
+                    {personagem.passado}
                 </p>
 
             </div>
@@ -76,7 +76,7 @@ export function CardDescrição({personagem}:{personagem:Personagem}) {
 
                 {/* Texto */}
                 <p className="font-jujutsu whitespace-pre-wrap">
-                    {personagem.descrição.domínio_inato}
+                    {personagem.dominio_inato}
                 </p>
 
             </div>
@@ -90,7 +90,7 @@ export function CardDescrição({personagem}:{personagem:Personagem}) {
                 </h1>
 
                 <p className="font-jujutsu whitespace-pre-wrap">
-                    {personagem.descrição.outros}
+                    {personagem.outros}
                 </p>
 
             </div>

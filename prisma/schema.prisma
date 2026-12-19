@@ -3,28 +3,15 @@
 
 generator client {
     provider = "prisma-client-js"
-    output   = "../generated/prisma"
 }
 
 datasource db {
-    provider = "sqlite"
+    provider = "postgresql"
     // NOTE: When using mysql or sqlserver, uncomment the @db.Text annotations in model Account below
     // Further reading:
     // https://next-auth.js.org/adapters/prisma#create-the-prisma-schema
     // https://www.prisma.io/docs/reference/api-reference/prisma-schema-reference#string
     url      = env("DATABASE_URL")
-}
-
-model Post {
-    id        Int      @id @default(autoincrement())
-    name      String
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
-
-    createdBy   User   @relation(fields: [createdById], references: [id])
-    createdById String
-
-    @@index([name])
 }
 
 // Necessary for Next auth
@@ -57,13 +44,12 @@ model Session {
 
 model User {
     id            String    @id @default(cuid())
-    name          String?
-    email         String?   @unique
-    emailVerified DateTime?
-    image         String?
+    // name          String?
+    // email         String?   @unique
+    // emailVerified DateTime?
+    // image         String?
     accounts      Account[]
     sessions      Session[]
-    posts         Post[]
 }
 
 model VerificationToken {
@@ -72,4 +58,237 @@ model VerificationToken {
     expires    DateTime
 
     @@unique([identifier, token])
+}
+
+enum Atributo {
+    forca
+    destreza
+    constituicao
+    inteligencia
+    sabedoria
+    presenca
+}
+
+enum TipoBonus {
+    pv_max
+    pe_max
+    defesa
+    deslocamento
+    atencao
+    iniciativa
+    cd_especializacao
+    cd_tecnica
+    teste
+    forca
+    destreza
+    constituicao
+    inteligencia
+    sabedoria
+    presenca
+}
+
+enum TipoFeitico {
+    ativo
+    passivo
+}
+
+enum TipoAptidao {
+    aura
+    controle_leitura
+    barreira
+    dominio
+    energia_reversa
+}
+
+enum Treinamento {
+    destreinado
+    treinado
+    mestre
+}
+
+enum NomeTeste {
+    acrobacia
+    atletismo
+    direcao
+    enganacao
+    feiticaria
+    furtividade
+    historia
+    intimidacao
+    intuicao
+    investigacao
+    medicina
+    ocultismo
+    oficio
+    percepcao
+    performance
+    persuasao
+    prestidigitacao
+    sobrevivencia
+    tecnologia
+    teologia
+
+    astucia
+    fortitude
+    integridade
+    reflexos
+    vontade
+}
+
+enum TipoTeste {
+    pericia
+    teste_resistencia
+}
+
+model PersonagemFM {
+
+    // geral
+    id                  Int     @id @default(autoincrement())
+    chave               String  @unique
+    nome                String
+    origem              String
+    especializacao      String
+    atributo_cd_esp     Atributo
+    xp                  Int     @default(0)
+    grau                Int     @default(4)
+
+    // atributos
+    forca               Int     @default(10)
+    destreza            Int     @default(10)
+    constituicao        Int     @default(10)
+    inteligencia        Int     @default(10)
+    sabedoria           Int     @default(10)
+    presenca            Int     @default(10)
+
+    // stats
+    pv_atual            Int
+    pv_temp             Int     @default(0)
+    pe_atual            Int
+    pe_temp             Int     @default(0)
+    integridade_atual   Int
+
+    // técnica
+    tecnica_nome                    String?
+    tecnica_descricao               String?
+    tecnica_atributo                Atributo?
+    tecnica_feiticos                Feitico[]
+    maxima_nome                     String?
+    maxima_descricao_mecanica       String?
+    maxima_descricao_narrativa      String?
+    expansao_nome                   String?
+    expansao_descricao_mecanica     String?
+    expansao_descricao_narrativa    String?
+
+    // aptidões
+    aptidoes                Aptidao[]
+    nivel_aura              Int     @default(0)
+    nivel_controle_leitura  Int     @default(0)
+    nivel_barreira          Int     @default(0)
+    nivel_dominio           Int     @default(0)
+    nivel_energia_reversa   Int     @default(0)
+
+    // descrição
+    aparencia       String
+    imagem_perfil   String?
+    imagens_extra   String[]
+    personalidade   String
+    passado         String
+    dominio_inato   String?
+    outros          String?
+
+    inventario          Item[]
+    habilidades         Habilidade[]
+    resistencias        Resistencia[]   // RD
+    lista_bonus         Bonus[]         // bônus de PV, PE, defesa, etc
+    testes              Teste[]         // perícias e TRs
+}
+
+model Resistencia {
+    id              Int @id @default(autoincrement())
+    id_personagem   Int
+    personagem      PersonagemFM @relation(fields: [id_personagem], references: [id], onDelete: Cascade)
+    tipo_dano       String
+    valor           Int
+    fonte           String
+    @@index([id_personagem])
+}
+
+model Bonus {
+    id              Int @id @default(autoincrement())
+    id_personagem   Int
+    personagem      PersonagemFM @relation(fields: [id_personagem], references: [id], onDelete: Cascade)
+    tipo            TipoBonus
+    teste           NomeTeste?
+    valor           Int
+    fonte           String
+    @@index([id_personagem])
+}
+
+model Feitico {
+    id              Int @id @default(autoincrement())
+    id_personagem   Int 
+    personagem      PersonagemFM @relation(fields: [id_personagem], references: [id], onDelete: Cascade)
+
+    nome    String
+    nivel   Int
+    custo   Int
+    tipo    TipoFeitico
+    futuro  Boolean @default(false)
+
+    cor         String?
+    conjuracao  String?
+    alcance     String?
+    alvo        String?
+    duracao     String?
+    requisitos  String[]
+
+    descricao_mecanica      String
+    descricao_narrativa     String
+    observacoes             String[]
+    @@index([id_personagem])
+}
+
+model Habilidade {
+    id              Int @id @default(autoincrement())
+    id_personagem   Int 
+    personagem      PersonagemFM @relation(fields: [id_personagem], references: [id], onDelete: Cascade)
+
+    nome            String
+    tipo            String
+    descricao       String
+    obtida_no_nivel Int
+    @@index([id_personagem])
+}
+
+model Aptidao {
+    id              Int @id @default(autoincrement())
+    id_personagem   Int 
+    personagem      PersonagemFM @relation(fields: [id_personagem], references: [id], onDelete: Cascade)
+
+    nome            String
+    tipo            TipoAptidao
+    descricao       String
+    obtida_no_nivel Int
+    @@index([id_personagem])
+}
+
+model Teste {
+    id              Int @id @default(autoincrement())
+    id_personagem   Int
+    personagem      PersonagemFM @relation(fields: [id_personagem], references: [id], onDelete: Cascade)
+    nome            NomeTeste 
+    tipo            TipoTeste
+    treinamento     Treinamento     @default(destreinado)
+    @@unique([id_personagem, nome])
+}
+
+model Item {
+    id              Int @id @default(autoincrement())
+    id_personagem   Int
+    personagem      PersonagemFM @relation(fields: [id_personagem], references: [id], onDelete: Cascade)
+    nome            String
+    descricao       String
+    espacos         Int     @default(1)
+    custo           Int
+    @@index([id_personagem])
 }

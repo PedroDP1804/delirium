@@ -1,7 +1,6 @@
 "use client"
 import { AbaPrincipal } from "../_components/aba_principal";
 import { useState } from "react";
-import { kiaro } from "@/src/lib/FM/kiaro";
 import { AbaTécnica } from "../_components/aba_tecnica";
 import { AbaHabilidades } from "../_components/aba_habilidades";
 import { AbaAptidões } from "../_components/aba_aptidoes";
@@ -9,6 +8,8 @@ import { AbaTestesEPerícias } from "../_components/aba_testes_pericias";
 import { AbaInventário } from "../_components/aba_inventario";
 import { Abas } from "../../../_components/abas";
 import { useParams } from "next/navigation";
+import { api } from "@/src/trpc/react";
+import type { PersonagemFMCompleto } from "@/src/server/api/routers/personagemFM";
 
 const lista_abas = [
   {
@@ -40,10 +41,11 @@ const lista_abas = [
 export default function Home() {
 
   const [aba, setAba] = useState<number>(0)
-  const { nome:nome_personagem } = useParams();
+  const { nome:chave_personagem } = useParams();
 
-  // TO-DO: puxar do BD
-  const personagem = (nome_personagem == "kiaro" ? kiaro : null)
+  const {data, isLoading, error} = api.personagemFM.get.useQuery({chave: chave_personagem as string})
+  const personagem = data as PersonagemFMCompleto
+  // const personagem = (nome_personagem == "kiaro" ? kiaro : null)
 
 
   return (
@@ -58,6 +60,11 @@ export default function Home() {
       {(()=>{
         if (personagem === null)
           return <h1 className="text-xl bg-gray-200 text-gray-700 rounded-lg py-2 px-5">Personagem não encontrado</h1>
+        else if (isLoading)
+          return <h1 className="text-xl bg-gray-200 text-gray-700 rounded-lg py-2 px-5">Carregando...</h1>
+        else if (error)
+          return <><h1 className="text-xl bg-gray-200 text-gray-700 rounded-lg py-2 px-5">Erro:</h1><h2>{error.message}</h2></>
+
 
         switch (aba) {
           case 0:

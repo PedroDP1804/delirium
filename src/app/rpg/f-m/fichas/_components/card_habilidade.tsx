@@ -1,5 +1,5 @@
-import type { Habilidade } from "@/src/lib/FM/personagem"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/src/components/ui/collapsible";
+import type { Habilidade } from "@prisma/client";
 
 type CardHabilidadeProps = {
     habilidade:Habilidade
@@ -16,7 +16,7 @@ export function CardHabilidade({habilidade}:CardHabilidadeProps) {
                 {/* Nome da Hab */}
                 <CollapsibleTrigger className="w-full bg-white">
                     <h1 className="text-left px-6 h-full pt-7 pb-6 text-shadow-sm text-shadow-gray-300 text-black border-b border-black cursor-pointer font-bold text-xl">
-                        {habilidade.nome} | {habilidade.tipo}
+                        {habilidade.nome} | {habilidade.tipo[0]?.toLocaleUpperCase() + habilidade.tipo.slice(1)}
                     </h1>
                 </CollapsibleTrigger>
 
@@ -27,7 +27,7 @@ export function CardHabilidade({habilidade}:CardHabilidadeProps) {
 
                         {/* Cor */}
                         <p className="whitespace-pre-wrap">
-                            {habilidade.descrição}
+                            {habilidade.descricao}
                         </p>
 
                     </div>

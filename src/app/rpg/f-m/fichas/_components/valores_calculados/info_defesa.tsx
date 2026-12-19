@@ -1,18 +1,19 @@
-import { type Personagem } from "@/src/lib/FM/personagem";
 import { Informativo } from "../informativo";
 import { ScanSearch } from "lucide-react";
-import { modificador_atributo } from "@/src/lib/FM/funcoes_personagem";
+import { calcular_nivel_por_xp, modificador_atributo } from "@/src/lib/FM/funcoes_personagem";
+import type { PersonagemFMCompleto } from "@/src/server/api/routers/personagemFM";
 
 type InfoDefesaProps = {
-    personagem: Personagem
+    personagem: PersonagemFMCompleto
 }
 
 export function InfoDefesa({personagem}:InfoDefesaProps) {
 
     // Apelidos
-    const destreza_base = personagem.atributos.destreza
-    const lista_bônus_destreza = personagem.bônus.atributos.destreza
-    const nível = personagem.nível
+    const destreza_base = personagem.destreza
+    const lista_bônus_destreza = personagem.lista_bonus.filter((bonus)=>(bonus.tipo == "destreza"))
+    const lista_bônus_defesa = personagem.lista_bonus.filter((bonus)=>(bonus.tipo == "defesa"))
+    const nível = calcular_nivel_por_xp(personagem.xp)
     const metade_nível = Math.trunc(nível/2)
 
     // Calcular modificador de destreza
@@ -20,12 +21,12 @@ export function InfoDefesa({personagem}:InfoDefesaProps) {
 
     // calcular bônus defesa total
     let bônus_defesa = 0
-    personagem.bônus.defesa.forEach((bônus)=>{bônus_defesa += bônus.valor})
+    lista_bônus_defesa.forEach((bônus)=>{bônus_defesa += bônus.valor})
 
     // gerar texto do informativo
     let texto_info =    `10\n+ ${modificador_destreza} (mod. destreza)`
                         + `\n+ ${metade_nível} (Nível / 2)`
-    personagem.bônus.defesa.forEach((bônus)=>{texto_info += `\n+ ${bônus.valor} (${bônus.fonte})`})
+    lista_bônus_defesa.forEach((bônus)=>{texto_info += `\n+ ${bônus.valor} (${bônus.fonte})`})
 
     // calcular defesa
     const defesa = 10 + modificador_destreza + metade_nível + bônus_defesa

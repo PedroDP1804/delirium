@@ -1,7 +1,7 @@
-import type { Personagem } from "@/src/lib/FM/personagem";
+import type { PersonagemFMCompleto } from "@/src/server/api/routers/personagemFM";
 import { CardHabilidade } from "./card_habilidade";
 
-export function AbaAptidões({personagem}:{personagem:Personagem}) {
+export function AbaAptidões({personagem}:{personagem:PersonagemFMCompleto}) {
 
     return (
         <section className="flex flex-col items-center">
@@ -25,11 +25,11 @@ export function AbaAptidões({personagem}:{personagem:Personagem}) {
 
                         <ul className="flex flex-col gap-1 mt-2 pl-5">
 
-                            <h2 className="text-lg"><b>Aptidão em Aura (AU): </b>{personagem.níveis_aptidão.aura}</h2>
-                            <h2 className="text-lg"><b>Aptidão em Controle e Leitura (CL): </b>{personagem.níveis_aptidão.controle_leitura}</h2>
-                            <h2 className="text-lg"><b>Aptidão em Barreira (BAR): </b>{personagem.níveis_aptidão.barreira}</h2>
-                            <h2 className="text-lg"><b>Aptidão em Domínio (DOM): </b>{personagem.níveis_aptidão.domínio}</h2>
-                            <h2 className="text-lg"><b>Aptidão em Energia Reversa (ER): </b>{personagem.níveis_aptidão.energia_reversa}</h2>
+                            <h2 className="text-lg"><b>Aptidão em Aura (AU): </b>{personagem.nivel_aura}</h2>
+                            <h2 className="text-lg"><b>Aptidão em Controle e Leitura (CL): </b>{personagem.nivel_controle_leitura}</h2>
+                            <h2 className="text-lg"><b>Aptidão em Barreira (BAR): </b>{personagem.nivel_barreira}</h2>
+                            <h2 className="text-lg"><b>Aptidão em Domínio (DOM): </b>{personagem.nivel_dominio}</h2>
+                            <h2 className="text-lg"><b>Aptidão em Energia Reversa (ER): </b>{personagem.nivel_energia_reversa}</h2>
 
                         </ul>
 
@@ -41,10 +41,10 @@ export function AbaAptidões({personagem}:{personagem:Personagem}) {
 
             {/* Habilidades */}
             <ul className="w-[90vw] max-w-300 flex flex-col items-center gap-10 mt-10">
-                {personagem.aptidões.map((aptidão, num)=>(
+                {personagem.aptidoes.map((aptidão, num)=>(
 
                     <div key={num} className="w-full">
-                        <h1 className="text-white text-shadow-lg/60 w-full text-right">Obtida no Nível {aptidão.obtida_no_nível}</h1>
+                        <h1 className="text-white text-shadow-lg/60 w-full text-right">Obtida no Nível {aptidão.obtida_no_nivel}</h1>
                         <CardHabilidade habilidade={aptidão}/>
                     </div>
 

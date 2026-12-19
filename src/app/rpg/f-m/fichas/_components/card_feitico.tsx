@@ -1,14 +1,14 @@
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/src/components/ui/collapsible";
 import { estilo_cor } from "@/src/lib/FM/estilos_feiticos";
-import type { Feitiço } from "@/src/lib/FM/personagem";
+import type { Feitico } from "@prisma/client";
 
 type CardFeiticoProps = {
-    hab: Feitiço,
+    hab: Feitico,
 }
 
 export function CardFeitico({hab}:CardFeiticoProps) {
 
-    const estilo_de_cor = estilo_cor(hab.caracteristicas.cor)
+    const estilo_de_cor = hab.cor == null ? {bg_nome:"",texto_cor:"",bg_secoes:""} : estilo_cor(hab.cor)
 
     return (
         <div className="flex flex-col h-full w-full max-w-300 overflow-hidden bg-black poligono1 relative p-px">
@@ -23,7 +23,7 @@ export function CardFeitico({hab}:CardFeiticoProps) {
                         text-left indent-6 font-bold text-xl text-shadow-sm text-shadow-black text-white
                         border-b border-black cursor-pointer
                     `}>
-                        {hab.nome} | Feitiço {hab.tipo == "Passivo" && "Passivo "}Nível {hab.nível} | {hab.tipo == "Ativo" ? `${hab.custo} PE` : `-${hab.custo} PE max`}
+                        {hab.nome} | Feitiço {hab.tipo == "passivo" && "Passivo "}Nível {hab.nivel} | {hab.tipo == "ativo" ? `${hab.custo} PE` : `-${hab.custo} PE max`}
                     </h1>
                     <h1 className={`
                         min-[800px]:hidden
@@ -32,8 +32,8 @@ export function CardFeitico({hab}:CardFeiticoProps) {
                         border-b border-black cursor-pointer
                     `}>
                         {hab.nome}{"\n"}
-                        Feitiço {hab.tipo == "Passivo" && "Passivo "}Nível {hab.nível}{"\n"}
-                        {hab.tipo == "Ativo" ? `${hab.custo} PE` : `-${hab.custo} PE max`}
+                        Feitiço {hab.tipo == "passivo" && "Passivo "}Nível {hab.nivel}{"\n"}
+                        {hab.tipo == "ativo" ? `${hab.custo} PE` : `-${hab.custo} PE max`}
                     </h1>
                 </CollapsibleTrigger>
 
@@ -43,22 +43,22 @@ export function CardFeitico({hab}:CardFeiticoProps) {
                     <div className={`h-max p-3 bg-white whitespace-pre-wrap`}>
 
                         {/* Cor */}
-                        <p className="font-bold">{'>'} Cor:  <span className={estilo_de_cor.texto_cor}>{hab.caracteristicas.cor}</span></p>
+                        <p className="font-bold">{'>'} Cor:  <span className={estilo_de_cor.texto_cor}>{hab.cor}</span></p>
 
                         {/* Conjuração */}
-                        {hab.caracteristicas.conjuração && <p><b>{'>'} Conjuração:</b>  {hab.caracteristicas.conjuração}</p>}
+                        {hab.conjuracao && <p><b>{'>'} Conjuração:</b>  {hab.conjuracao}</p>}
 
                         {/* Alcance */}
-                        {hab.caracteristicas.alcance && <p><b>{'>'} Alcance:</b>  {hab.caracteristicas.alcance}</p>}
+                        {hab.alcance && <p><b>{'>'} Alcance:</b>  {hab.alcance}</p>}
 
                         {/* Alvo */}
-                        {hab.caracteristicas.alvo && (<p><b>{'>'} Alvo:</b>  {hab.caracteristicas.alvo}</p>)} 
+                        {hab.alvo && (<p><b>{'>'} Alvo:</b>  {hab.alvo}</p>)} 
 
                         {/* Duração */}
-                        {hab.caracteristicas.duração && (<p><b>{'>'} Duração:</b>  {hab.caracteristicas.duração}</p>)} 
+                        {hab.duracao && (<p><b>{'>'} Duração:</b>  {hab.duracao}</p>)} 
 
                         {/* Requisitos */}
-                        {hab.caracteristicas.requisitos.map((r, i)=>(
+                        {hab.requisitos.map((r, i)=>(
                             <p key={i}><b>{'>'} Requisito {i+1}:</b>  {r}</p>
                         ))}
 
@@ -81,11 +81,11 @@ export function CardFeitico({hab}:CardFeiticoProps) {
                             <div className={`h-full p-3 bg-white pb-5 flex flex-col gap-4`}>
 
                                 <p className="whitespace-pre-wrap">
-                                    {hab.descrição.mecânica}
+                                    {hab.descricao_mecanica}
                                 </p>
 
                                 <p className="whitespace-pre-wrap italic">
-                                    {hab.descrição.narrativa}
+                                    {hab.descricao_narrativa}
                                 </p>
 
                             </div>
@@ -105,9 +105,9 @@ export function CardFeitico({hab}:CardFeiticoProps) {
                         <CollapsibleContent>
                             <div className={`h-full px-3 py-5 bg-white flex flex-col gap-2`}>
 
-                                {hab.observações.length > 0 ?
+                                {hab.observacoes.length > 0 ?
                                     (
-                                        hab.observações.map((o, i)=>(
+                                        hab.observacoes.map((o, i)=>(
                                             <p key={i} className="indent-5 whitespace-pre-wrap">
                                                 •    {o}
                                             </p>

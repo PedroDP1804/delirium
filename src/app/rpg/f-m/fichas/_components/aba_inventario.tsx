@@ -1,11 +1,11 @@
-import type { Personagem } from "@/src/lib/FM/personagem";
 import { modificador_atributo } from "@/src/lib/FM/funcoes_personagem";
 import { Informativo, InformativoGrande } from "./informativo";
 import { BookSearch, ScanSearch } from "lucide-react";
+import type { PersonagemFMCompleto } from "@/src/server/api/routers/personagemFM";
 
-export function AbaInventário({personagem}:{personagem:Personagem}) {
+export function AbaInventário({personagem}:{personagem:PersonagemFMCompleto}) {
 
-    const modificador_força = modificador_atributo(personagem.atributos.força, personagem.bônus.atributos.força)
+    const modificador_força = modificador_atributo(personagem.forca, personagem.lista_bonus.filter((bonus)=>(bonus.tipo == "forca")))
     const limite_espaços = 8 + 2*modificador_força
     const texto_informativo = `8\n+ 2*${modificador_força >=0 ? modificador_força : `(${modificador_força})`} (2 * mod. força)\n= ${limite_espaços}`
 
@@ -37,8 +37,8 @@ export function AbaInventário({personagem}:{personagem:Personagem}) {
 
     let espaços_usados = 0
     const custos_usados = {custo_1:0, custo_2:0, custo_3:0, custo_4:0}
-    personagem.inventário.forEach((item)=>{
-        espaços_usados += item.espaços
+    personagem.inventario.forEach((item)=>{
+        espaços_usados += item.espacos
         custos_usados[`custo_${item.custo}` as keyof typeof custos_usados] += 1
     })
 
@@ -103,7 +103,7 @@ export function AbaInventário({personagem}:{personagem:Personagem}) {
 
                 {/* Corpo */}
                 <tbody>
-                    {personagem.inventário.map((item, index)=>(
+                    {personagem.inventario.map((item, index)=>(
                         <tr key={index} className="text-lg h-10 border border-[#999]">
 
                             <td className="min-[800px]:hidden border border-[#777] text-center">
@@ -116,13 +116,13 @@ export function AbaInventário({personagem}:{personagem:Personagem}) {
                             <td className="border border-[#777] text-center pt-2">
                             <InformativoGrande
                                 titulo="Descrição"
-                                texto={item.descrição}
+                                texto={item.descricao}
                                 icone={<BookSearch/>}
                             />
                             </td>
 
                             <td className="border border-[#777] text-center">
-                                <h2 className="mx-1">{item.espaços}</h2>
+                                <h2 className="mx-1">{item.espacos}</h2>
                             </td>
 
                             <td className="border border-[#777] text-center">

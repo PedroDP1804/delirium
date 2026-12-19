@@ -1,10 +1,10 @@
-import { type Personagem } from "@/src/lib/FM/personagem";
 import { Informativo } from "../informativo";
 import { ScanSearch } from "lucide-react";
-import { modificador_atributo } from "@/src/lib/FM/funcoes_personagem";
+import { calcular_nivel_por_xp, modificador_atributo } from "@/src/lib/FM/funcoes_personagem";
+import type { PersonagemFMCompleto } from "@/src/server/api/routers/personagemFM";
 
 type InfoPVProps = {
-    personagem: Personagem
+    personagem: PersonagemFMCompleto
 }
 
 export function InfoPV({personagem}:InfoPVProps) {
@@ -18,23 +18,24 @@ export function InfoPV({personagem}:InfoPVProps) {
     }
 
     // Apelidos
-    const constituição_base = personagem.atributos.constituição
-    const lista_bônus_constituição = personagem.bônus.atributos.constituição
-    const nível = personagem.nível
+    const constituição_base = personagem.constituicao
+    const lista_bônus_constituição = personagem.lista_bonus.filter((bonus)=>(bonus.tipo == "constituicao"))
+    const lista_bônus_pvmax = personagem.lista_bonus.filter((bonus)=>(bonus.tipo == "pv_max"))
+    const nível = calcular_nivel_por_xp(personagem.xp)
 
     //calcular modificador de constituição
     const modificador_constituição = modificador_atributo(constituição_base, lista_bônus_constituição)
 
     // calcular bônus pv total
     let bônus_pv = 0
-    personagem.bônus.pv_max.forEach((bônus)=>{bônus_pv += bônus.valor})
+    lista_bônus_pvmax.forEach((bônus)=>{bônus_pv += bônus.valor})
 
     // gerar texto do informativo
     let texto_info =    `Nível 1:\t${10 + modificador_constituição} (10 + mod. const.)`
                         + `\n+${nível-1} niveis, +${5 + modificador_constituição} por nível (Base Especialização + mod. const.)`
-    personagem.bônus.pv_max.forEach((bônus)=>{texto_info += `\n+${bônus.valor} (${bônus.fonte})`})
+    lista_bônus_pvmax.forEach((bônus)=>{texto_info += `\n+${bônus.valor} (${bônus.fonte})`})
     texto_info += `\n= ${10 + modificador_constituição} + (${nível-1} x ${5 + modificador_constituição})`
-    personagem.bônus.pv_max.forEach((bônus)=>{texto_info += ` + ${bônus.valor}`})
+    lista_bônus_pvmax.forEach((bônus)=>{texto_info += ` + ${bônus.valor}`})
 
     // calcular pv max
     const pv_max = (10 + modificador_constituição) + (nível - 1)*(5 + modificador_constituição) + bônus_pv
@@ -45,17 +46,17 @@ export function InfoPV({personagem}:InfoPVProps) {
         <div className="flex flex-col min-[800px]:items-end">
             <h2 className="text-lg flex gap-1 items-center">
                 <b>PV: </b>
-                <span className={estilo_vida(personagem.stats.pv_atual, pv_max)}>{personagem.stats.pv_atual} / {pv_max}</span>
+                <span className={estilo_vida(personagem.pv_atual, pv_max)}>{personagem.pv_atual} / {pv_max}</span>
                 <Informativo texto={texto_info} icone={<ScanSearch color="#777777"/>}/>
             </h2>
             <h2 className="text-lg flex gap-1 items-center">
                 <b>PV Temp.: </b>
-                {personagem.stats.pv_temp}
+                {personagem.pv_temp}
                 <Informativo texto=":)" icone={<ScanSearch color="#77777700"/>}/>
             </h2>
             <h2 className="text-lg flex gap-1 items-center">
                 <b>Integridade: </b>
-                <span className={estilo_vida(personagem.stats.integridade_atual, pv_max)}>{personagem.stats.integridade_atual} / {pv_max}</span>
+                <span className={estilo_vida(personagem.integridade_atual, pv_max)}>{personagem.integridade_atual} / {pv_max}</span>
                 <Informativo texto={texto_info} icone={<ScanSearch color="#777777"/>}/>
             </h2>
         </div>
