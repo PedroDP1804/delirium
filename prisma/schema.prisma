@@ -13,6 +13,7 @@ datasource db {
     // https://next-auth.js.org/adapters/prisma#create-the-prisma-schema
     // https://www.prisma.io/docs/reference/api-reference/prisma-schema-reference#string
     url      = env("DATABASE_URL")
+    directUrl      = env("DIRECT_DB_URL")
 }
 
 // Necessary for Next auth
@@ -101,6 +102,20 @@ enum TipoAptidao {
     energia_reversa
 }
 
+// enum LinhaTreino {
+//     agilidade
+//     barreiras
+//     compreensao
+//     controle_de_energia
+//     dominios
+//     energia_reversa
+//     luta
+//     arma
+//     pericia
+//     potencial_fisico
+//     resistencia
+// }
+
 enum Treinamento {
     destreinado
     treinado
@@ -187,6 +202,19 @@ model PersonagemFM {
     nivel_barreira          Int     @default(0)
     nivel_dominio           Int     @default(0)
     nivel_energia_reversa   Int     @default(0)
+
+    // treinamento
+    treino_agilidade                   Int     @default(0)
+    treino_barreiras                   Int     @default(0)
+    treino_compreensao                 Int     @default(0)
+    treino_controle_de_energia         Int     @default(0)
+    treino_dominios                    Int     @default(0)
+    treino_energia_reversa             Int     @default(0)
+    treino_luta                        Int     @default(0)
+    treino_arma                        Int     @default(0)
+    treino_pericia                     Int     @default(0)
+    treino_potencial_fisico            Int     @default(0)
+    treino_resistencia                 Int     @default(0)
 
     // descrição
     aparencia       String

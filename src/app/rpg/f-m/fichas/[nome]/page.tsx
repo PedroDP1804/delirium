@@ -3,13 +3,12 @@ import { AbaPrincipal } from "../_components/aba_principal";
 import { useState } from "react";
 import { AbaTécnica } from "../_components/aba_tecnica";
 import { AbaHabilidades } from "../_components/aba_habilidades";
-import { AbaAptidões } from "../_components/aba_aptidoes";
+import { AbaAptidõesETreinos } from "../_components/aba_aptidoes_treinos";
 import { AbaTestesEPerícias } from "../_components/aba_testes_pericias";
 import { AbaInventário } from "../_components/aba_inventario";
 import { Abas } from "../../../_components/abas";
 import { useParams } from "next/navigation";
 import { api } from "@/src/trpc/react";
-import type { PersonagemFMCompleto } from "@/src/server/api/routers/personagemFM";
 
 const lista_abas = [
   {
@@ -25,7 +24,7 @@ const lista_abas = [
       indice: 2,
   },
   {
-      texto: "Aptidões",
+      texto: "Aptidões & Treinos",
       indice: 3,
   },
   {
@@ -73,7 +72,7 @@ export default function Home() {
           case 2:
             return <AbaHabilidades personagem={personagem}/>
           case 3:
-            return <AbaAptidões personagem={personagem}/>
+            return <AbaAptidõesETreinos personagem={personagem}/>
           case 4:
             return <AbaTestesEPerícias personagem={personagem}/>
           case 5:
