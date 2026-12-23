@@ -39,6 +39,7 @@ export const personagemFMRouter = createTRPCRouter({
     .query(async ({ ctx, input }) => {
       const personagem = await ctx.db.personagemFM.findUnique({
         where: {chave: input.chave},
+        relationLoadStrategy: "join",
         include: personagem_completo_include
       });
 
